@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TaskManagerFlow helps you organize projects, prioritize tasks, and keep work moving.">
+<meta name="theme-color" content="#f5f6f2">
+<title>TaskManagerFlow | Make room for progress</title>
+<link rel="stylesheet" href="./styles.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="./"><span class="brand-icon" aria-hidden="true">t</span><span>TaskManager<span class="brand-light">Flow</span></span></a>
+<div class="workspace"><span class="workspace-avatar">P</span><div><strong>Personal workspace</strong><small>Stored on this device</small></div></div>
+<p class="nav-label">WORKSPACE</p>
+<button class="nav-item active" id="allTasks"><span aria-hidden="true">&#9638;</span> All tasks <span id="totalCount" class="nav-count">0</span></button>
+<p class="nav-label projects-label">PROJECTS <button id="addProject" aria-label="Add project">+</button></p>
+<div id="projects"></div>
+<div class="sidebar-bottom"><div class="local-dot"></div><div><strong>Your space to focus.</strong><p>Tasks stay in this browser.</p><button id="exportTasks" class="text-button">Export backup</button></div></div>
+</aside>
+<div class="main-shell">
+<header class="topbar"><span>Workspace <span class="breadcrumb-slash">/</span> <strong id="breadcrumb">All tasks</strong></span><div class="topbar-right"><span id="today"></span><span class="user-avatar" aria-label="Personal workspace">P</span></div></header>
+<main>
+<section class="page-heading"><div><p class="eyebrow">A LITTLE STRUCTURE. A LOT OF HEADSPACE.</p><h1>Make room for progress.</h1><p>Bring your plans together. Take the next step.</p></div><button class="primary" id="newTask">+ <span>New task</span></button></section>
+<div id="notice" role="status"></div>
+<section class="stats" aria-label="Task overview"><div><span>Total tasks</span><strong id="statTotal">0</strong><small>Across this view</small></div><div><span>In progress</span><strong id="statProgress">0</strong><small>Moving things forward</small></div><div><span>Completed</span><strong id="statDone">0</strong><small>One step closer</small></div><div><span>Due today</span><strong id="statDue">0</strong><small>Your focus for today</small></div></section>
+<section class="board-section">
+<div class="board-toolbar"><div class="view-tabs" role="group" aria-label="Task view"><button class="selected" id="boardView">Board</button><button id="listView">List</button></div><div class="filters"><label class="search"><span aria-hidden="true">&#9906;</span><input type="search" id="search" placeholder="Search tasks..." aria-label="Search tasks"></label><select id="priorityFilter" aria-label="Filter priority"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select></div></div>
+<div class="board-title"><h2 id="viewTitle">All tasks</h2><span id="viewCount"></span></div>
+<div id="board" class="board"></div>
+</section>
+<footer><span>TaskManagerFlow</span><span>A clearer path from to-do to done.</span><button id="privacyButton" class="text-button">Privacy</button></footer>
+</main>
+</div>
+<dialog id="taskDialog">
+<form id="taskForm"><div class="dialog-heading"><h2 id="dialogTitle">Create a task</h2><button type="button" class="icon-button" id="closeTask" aria-label="Close task editor">&times;</button></div>
+<label>Task name<input id="taskTitle" required maxlength="160" placeholder="What needs to happen?" autocomplete="off"></label>
+<label>Description<textarea id="taskDescription" rows="3" maxlength="5000" placeholder="Add a little context..."></textarea></label>
+<div class="form-grid"><label>Project<select id="taskProject"></select></label><label>Priority<select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></label><label>Status<select id="taskStatus"><option value="todo">To do</option><option value="progress">In progress</option><option value="done">Done</option></select></label><label>Due date<input id="taskDate" type="date"></label></div>
+<div class="dialog-actions"><button type="button" id="deleteTask" class="danger">Delete task</button><button class="primary" type="submit">Save task</button></div></form>
+</dialog>
+<dialog id="projectDialog"><form id="projectForm"><div class="dialog-heading"><h2>Add a project</h2><button type="button" id="closeProject" class="icon-button" aria-label="Close project editor">&times;</button></div><label>Project name<input id="projectName" required maxlength="60" placeholder="Your next big thing" autocomplete="off"></label><div class="dialog-actions"><button class="primary" type="submit">Create project</button></div></form></dialog>
+<dialog id="privacyDialog"><div class="dialog-heading"><h2>Your workspace, your data</h2><button id="closePrivacy" class="icon-button" aria-label="Close privacy details">&times;</button></div><p>Tasks and projects are saved in this browser's local storage. Clearing browser data removes them. Use Export backup to keep a JSON copy.</p><p>This app has no accounts, cloud synchronization, analytics scripts, or mailbox connection. Your hosting provider may process access logs when serving the website.</p><p>Other people using this browser profile can access these tasks.</p></dialog>
+</body>
+</html>
